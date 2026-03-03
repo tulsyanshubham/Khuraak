@@ -52,13 +52,50 @@ export default function Menu() {
 
     return (
         <div className="w-full transition-colors duration-300 pt-12">
+            <style>{`
+                .category-scroll::-webkit-scrollbar {
+                    height: 8px;
+                }
+                
+                .category-scroll::-webkit-scrollbar-track {
+                    background: transparent;
+                }
+                
+                .category-scroll::-webkit-scrollbar-thumb {
+                    background: #d1d5db;
+                    border-radius: 10px;
+                    transition: background 0.3s ease;
+                }
+                
+                .category-scroll::-webkit-scrollbar-thumb:hover {
+                    background: #9ca3af;
+                }
+                
+                .dark .category-scroll::-webkit-scrollbar-thumb {
+                    background: #4b5563;
+                }
+                
+                .dark .category-scroll::-webkit-scrollbar-thumb:hover {
+                    background: #6b7280;
+                }
+                
+                /* Firefox */
+                .category-scroll {
+                    scrollbar-color: #d1d5db transparent;
+                    scrollbar-width: thin;
+                }
+                
+                .dark .category-scroll {
+                    scrollbar-color: #4b5563 transparent;
+                }
+            `}</style>
             <div className="w-full px-5 py-5 max-w-7xl mx-auto">
                 {/* Category Section */}
                 <h1 className="text-2xl md:text-4xl font-bold text-gray-800 dark:text-white text-center">
                     Our Healthy Menu 🍽️
                 </h1>
-                <div id="category" className="mb-5 flex flex-col items-center justify-center mt-5 gap-4 md:gap-5 w-full">
-                    <ul className="flex items-center justify-center gap-1 flex-wrap max-h-[13vh] overflow-auto">
+                <div id="category" className="mb-3 md:mb-5 flex flex-col items-center justify-center mt-5 gap-2 md:gap-5 w-full">
+                    <ul className="flex items-center justify-start gap-1 pb-2 md:pb-1 overflow-x-auto w-full category-scroll">
                         {categories.map((category, index) => (
                             <li key={index} className="flex">
                                 <input
@@ -71,7 +108,7 @@ export default function Menu() {
                                     onChange={handleCategoryChange}
                                 />
                                 <label
-                                    className={`text-sm md:text-base font-semibold px-3 py-1 md:py-[3px] rounded-2xl border-2 border-gray-100 dark:border-gray-800 cursor-pointer
+                                    className={`text-sm md:text-base font-semibold px-3 py-1 md:py-[3px] rounded-2xl border-2 border-gray-100 dark:border-gray-800 cursor-pointer whitespace-nowrap
                                             ${selectedCategories.includes(category)
                                             ? "bg-ktheme-500 text-black dark:text-black"
                                             : "text-gray-700 dark:text-gray-200"
