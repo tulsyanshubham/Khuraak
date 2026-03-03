@@ -40,7 +40,7 @@ export default function Page() {
       <BMICalculator />
       <CalorieTimeline />
       <Social />
-      <WhyChooseUs />
+      {/* <WhyChooseUs /> */}
       <Footer />
       {/* <Location /> */}
       {/* <LMap /> */}
